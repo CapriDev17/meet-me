@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10382e">
+    <title>Joyeuses fêtes !</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Georgia, "Times New Roman", serif;
+        background: #10382e;
+        color: #23332d;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 48px 20px;
+        display: grid;
+        place-items: center;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 50% 0%, #2b6750 0, transparent 55%),
+          linear-gradient(155deg, #123f33, #09271f 78%);
+      }
+
+      .snowfall {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .snowflake {
+        position: absolute;
+        top: -12px;
+        color: #fff;
+        opacity: 0.8;
+        animation: snowfall linear infinite;
+        text-shadow: 0 0 8px #fff;
+      }
+
+      @keyframes snowfall {
+        to {
+          transform: translate3d(35px, 110vh, 0) rotate(360deg);
+        }
+      }
+
+      .card {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 620px);
+        padding: clamp(28px, 7vw, 58px);
+        border: 1px solid rgb(255 255 255 / 55%);
+        border-radius: 24px;
+        background: #fffdf7;
+        box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+        animation: appear 700ms ease-out both;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .decoration {
+        margin: 0 0 12px;
+        color: #b88632;
+        font-family: system-ui, sans-serif;
+        font-size: 1.15rem;
+        letter-spacing: 0.55rem;
+        text-align: center;
+        animation: twinkle 2.4s ease-in-out infinite alternate;
+      }
+
+      @keyframes twinkle {
+        to {
+          opacity: 0.55;
+          text-shadow: 0 0 12px #e8c878;
+        }
+      }
+
+      h1 {
+        margin: 0;
+        color: #174838;
+        font-size: clamp(2.3rem, 8vw, 3.6rem);
+        font-weight: 500;
+        line-height: 1.05;
+        text-align: center;
+      }
+
+      .intro {
+        margin: 18px 0 30px;
+        color: #59665d;
+        font-size: 1.08rem;
+        line-height: 1.65;
+        text-align: center;
+      }
+
+      .divider {
+        width: 64px;
+        height: 2px;
+        margin: 0 auto 30px;
+        border: 0;
+        background: #c99d4b;
+      }
+
+      h2 {
+        margin: 0 0 22px;
+        color: #174838;
+        font-size: 1.55rem;
+        font-weight: 500;
+      }
+
+      .field {
+        margin-bottom: 17px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        color: #34473d;
+        font-family: system-ui, sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #cbd4cb;
+        border-radius: 9px;
+        padding: 12px 13px;
+        background: #fff;
+        color: #23332d;
+        font: 1rem system-ui, sans-serif;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      textarea {
+        min-height: 88px;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #287355;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgb(40 115 85 / 16%);
+      }
+
+      button {
+        width: 100%;
+        margin-top: 5px;
+        border: 0;
+        border-radius: 9px;
+        padding: 14px 20px;
+        background: #d94f83;
+        color: #fff;
+        cursor: pointer;
+        font: 600 1rem system-ui, sans-serif;
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        background: #bf3d6e;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #f0a0bd;
+        outline-offset: 3px;
+      }
+
+      .form-notice {
+        min-height: 1.5em;
+        margin: 14px 0 0;
+        color: #174838;
+        font-family: system-ui, sans-serif;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true"></div>
+    <main class="card">
+      <p class="decoration" aria-hidden="true">✦ ❄ ✦</p>
+      <h1>Félicitations&nbsp;!</h1>
+      <p class="intro">
+        Que cette belle nouvelle soit le début d’un hiver rempli de joie,
+        de douceur et de merveilleux moments. Très belles fêtes à vous&nbsp;!
+      </p>
+      <hr class="divider">
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Laissez-nous vos coordonnées</h2>
+        <form id="contact-form">
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="family-name" required>
+          </div>
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="telephone">Numéro de téléphone</label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="adresse">Adresse</label>
+            <textarea id="adresse" name="adresse" autocomplete="street-address" required></textarea>
+          </div>
+          <button type="submit">Envoyer</button>
+          <p class="form-notice" id="form-notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const snowfall = document.querySelector(".snowfall");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!reducedMotion) {
+        for (let index = 0; index < 36; index += 1) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          flake.textContent = "❄";
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.animationDuration = `${7 + Math.random() * 11}s`;
+          flake.style.animationDelay = `${Math.random() * -18}s`;
+          flake.style.fontSize = `${10 + Math.random() * 13}px`;
+          snowfall.append(flake);
+        }
+      }
+
+      document.querySelector("#contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#form-notice").textContent =
+          "Merci ! L’envoi n’est pas encore configuré. Vos informations ne sont pas transmises.";
+      });
+    </script>
+  </body>
+</html>
